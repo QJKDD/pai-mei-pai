@@ -1,0 +1,235 @@
+<view class="screen dark-screen">
+
+  <!-- 相机：常驻预览，识别到条码即回调，不跳页 -->
+  <camera
+    wx:if="{{cameraReady}}"
+    class="cam"
+    device-position="back"
+    flash="{{flash}}"
+    mode="scanCode"
+    frame-size="medium"
+    bindscancode="onScanCode"
+    binderror="onCameraError">
+  </camera>
+
+  <!-- 相机不可用时的兜底 -->
+  <view wx:else class="cam cam-fallback">
+    <view class="fb-circle">
+      <image class="iph" style="width:64rpx;height:64rpx" src="/assets/icons/camera_ffffff.png" mode="aspectFit"></image>
+    </view>
+    <text class="fb-t">相机没打开</text>
+    <text class="fb-s">{{camError}}</text>
+    <button class="btn btn-p fb-btn" bindtap="fallbackScan">用系统扫一扫</button>
+    <view class="fb-link" bindtap="manualInput">手动输入条码</view>
+  </view>
+
+  <!-- 取景层 -->
+  <view class="cam-layer">
+    <view class="cam-top" style="padding-top:{{padTop}}px">
+      <view class="cbtn" bindtap="goBack">
+        <image class="iph" src="/assets/icons/back_ffffff.png" mode="aspectFit"></image>
+      </view>
+      <text class="cam-title">{{mode === 'in' ? '收样入库' : '回传标记'}}</text>
+      <view class="cbtn" bindtap="toggleFlash">
+        <image class="iph" src="/assets/icons/torch_ffffff.png" mode="aspectFit"></image>
+      </view>
+    </view>
+
+    <view class="scanwrap">
+      <view class="scan-box">
+        <view class="c tl"></view>
+        <view class="c tr"></view>
+        <view class="c bl"></view>
+        <view class="c br"></view>
+        <view class="laser"></view>
+      </view>
+      <view class="scan-hint">
+        <block wx:if="{{mode === 'in'}}">对准商品条形码，<text class="hl">自动识别入库</text></block>
+        <block wx:else>扫码即把该商品<text class="hl">标记为已拍摄</text></block>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部白卡：本次已入库计数 -->
+  <view class="cam-sheet" wx:if="{{!draft && !result && !missing}}">
+    <view class="grab"></view>
+    <view class="cb-head">
+      <view class="cb-l">
+        <text>{{mode === 'in' ? '本次已入库 ' : '本次已回传 '}}</text>
+        <text class="n">{{sessionItems.length}}</text>
+        <text> 件</text>
+      </view>
+      <view class="cb-undo" wx:if="{{sessionItems.length > 0}}" bindtap="undoLast">{{mode === 'back' ? '撤销这次回传' : '撤销上一件'}}</view>
+      <view class="cb-undo" wx:else>　</view>
+    </view>
+
+    <scroll-view class="thumbs" scroll-x="true" enable-flex="true">
+      <view class="th" wx:for="{{sessionItems}}" wx:key="id" style="background:{{item.thumbBg}}">
+        <image wx:if="{{item.hasPhoto}}" class="photo" src="{{item.image_url}}" mode="aspectFill"></image>
+        <image wx:else class="glyph" src="{{item.glyph}}" mode="aspectFit"></image>
+      </view>
+      <view class="th-add" bindtap="manualInput">+</view>
+    </scroll-view>
+
+    <view class="hintrow">
+      <view class="hintchip">连续扫不中断</view>
+      <view class="hintchip">收样时间精确到分</view>
+    </view>
+
+    <view class="finish-row" wx:if="{{sessionItems.length > 0}}">
+      <button class="btn btn-p" bindtap="finish">完成，看结果</button>
+    </view>
+  </view>
+
+  <!-- 识别确认弹层 -->
+  <block wx:if="{{draft}}">
+    <view class="dim" bindtap="dropDraft"></view>
+    <view class="sheet scrollable">
+      <view class="grab"></view>
+      <view class="sh-head">
+        <text>识别到商品</text>
+        <text class="tag-ok" wx:if="{{draft.src === 'api'}}">名称图片已带出</text>
+        <text class="tag-ok" wx:else>条码已记录</text>
+      </view>
+
+      <view class="prod">
+        <view class="th" style="background:{{draft.thumbBg}}">
+          <image
+            wx:if="{{draft.hasPhoto && !imgFailed}}"
+            class="photo"
+            src="{{draft.image_url}}"
+            mode="aspectFill"
+            binderror="onImgError"></image>
+          <image wx:else class="glyph {{draft.looking ? 'fade' : ''}}" src="{{draft.glyph}}" mode="aspectFit"></image>
+        </view>
+        <view class="prod-m">
+          <input
+            class="name-input"
+            value="{{draft.name}}"
+            placeholder="{{draft.looking ? '正在按条码查名称…' : '商品名称（可后补）'}}"
+            placeholder-class="inp-ph"
+            maxlength="40"
+            bindinput="onNameInput"
+            confirm-type="done" />
+          <text class="sub">{{draft.subLine}}</text>
+        </view>
+      </view>
+
+      <view class="lookrow" wx:if="{{draft.looking}}">
+        <view class="spin"></view>
+        <text>正在按条码取商品名和图片…</text>
+      </view>
+      <view class="lookrow warn" wx:elif="{{draft.lookErr}}">
+        <image class="iph iph-12" src="/assets/icons/info_a2978c.png" mode="aspectFit"></image>
+        <text>{{draft.lookErr}}</text>
+      </view>
+      <view class="lookrow off" wx:elif="{{draft.lookOff}}" bindtap="goBcset">
+        <image class="iph iph-12" src="/assets/icons/info_a2978c.png" mode="aspectFit"></image>
+        <text>条码识别没开，点这里填个接口，以后扫完自动带名字和图</text>
+      </view>
+
+      <view class="field">
+        <text class="lb">寄样商家</text>
+        <view class="mch">
+          <input
+            class="inp"
+            value="{{draft.merchant}}"
+            placeholder="{{draft.supplier ? '厂商查到是 ' + draft.supplier : '谁寄的样品，填一次下次自动带'}}"
+            placeholder-class="inp-ph"
+            maxlength="30"
+            bindinput="onMerchantInput" />
+          <view class="mch-last" wx:if="{{lastMerchant && draft.merchant !== lastMerchant}}" bindtap="useLastMerchant">上次</view>
+        </view>
+      </view>
+
+      <view class="field">
+        <text class="lb">商品品类</text>
+        <view class="catnow" wx:if="{{!draft.catInQuick}}">已选 <text class="em">{{draft.cat}}</text> · 点「更多类目」可换</view>
+        <view class="catgrid">
+          <view
+            class="cchip {{draft.cat === item ? 'on' : ''}}"
+            wx:for="{{catChips}}"
+            wx:key="*this"
+            data-cat="{{item}}"
+            bindtap="pickCat">{{item}}</view>
+          <view class="cchip more" bindtap="moreCat">更多类目</view>
+        </view>
+      </view>
+
+      <view class="meta">
+        <text class="k">收样时间</text>
+        <view class="v"><text>{{draft.timeText}}</text><text class="em">自动记录</text></view>
+      </view>
+      <view class="meta">
+        <text class="k">拍摄状态</text>
+        <text class="p wait">未拍摄</text>
+      </view>
+
+      <view class="sheet-btns">
+        <button class="btn btn-o" style="flex:0.46" bindtap="finishFromSheet">完成</button>
+        <button class="btn btn-p" style="flex:1" bindtap="saveConfirm">继续扫下一件</button>
+      </view>
+      <view class="lnk" bindtap="skipName">条码没认出来？先存着，稍后补录名称</view>
+      <view class="lnk lnk-weak" bindtap="dropDraft">扫错了，放弃这件（不存）</view>
+    </view>
+  </block>
+
+  <!-- 回传成功弹层 -->
+  <block wx:if="{{result}}">
+    <view class="dim"></view>
+    <view class="sheet">
+      <view class="grab"></view>
+      <view class="ok-row">
+        <view class="ok-dot">
+          <image class="iph iph-15" src="/assets/icons/check_2ea97d.png" mode="aspectFit"></image>
+        </view>
+        <text class="sh-head" style="margin:0">{{result.already ? '这件已经拍过了' : '已标记为已拍摄'}}</text>
+      </view>
+
+      <view class="prod" bindtap="openDetail">
+        <view class="th" style="background:{{result.thumbBg}}">
+          <image wx:if="{{result.hasPhoto}}" class="photo" src="{{result.image_url}}" mode="aspectFill"></image>
+          <image wx:else class="glyph" src="{{result.glyph}}" mode="aspectFit"></image>
+        </view>
+        <view class="prod-m">
+          <text class="nm">{{result.nameText}}</text>
+          <text class="sub">{{result.catText}} · 条码 {{result.barcode}}</text>
+        </view>
+        <text class="p done">已拍摄</text>
+      </view>
+
+      <view class="meta">
+        <text class="k">收样时间</text>
+        <text class="v">{{result.scanText}}</text>
+      </view>
+      <view class="meta">
+        <text class="k">拍摄时间</text>
+        <view class="v"><text>{{result.shotFriendly}}</text><text class="em" wx:if="{{!result.already}}">刚刚</text></view>
+      </view>
+
+      <view class="sheet-btns">
+        <button class="btn btn-o" style="flex:0.66" bindtap="undoMark">撤销标记</button>
+        <button class="btn btn-p" style="flex:1" bindtap="closeResult">继续扫</button>
+      </view>
+      <view class="lnk" bindtap="openDetail">查看商品详情</view>
+    </view>
+  </block>
+
+  <!-- 库里没有这件 -->
+  <block wx:if="{{missing}}">
+    <view class="dim"></view>
+    <view class="sheet">
+      <view class="grab"></view>
+      <view class="sh-head">库里没有这件</view>
+      <view class="miss-box">
+        <image class="iph iph-18" src="/assets/icons/info_a2978c.png" mode="aspectFit"></image>
+        <text class="miss-t">条码 {{missing}} 还没收过样。先收样再回传，收样时间才不会丢。</text>
+      </view>
+      <view class="sheet-btns">
+        <button class="btn btn-o" style="flex:0.5" bindtap="closeResult">算了</button>
+        <button class="btn btn-p" style="flex:1" bindtap="collectNow">立即收样</button>
+      </view>
+    </view>
+  </block>
+
+</view>

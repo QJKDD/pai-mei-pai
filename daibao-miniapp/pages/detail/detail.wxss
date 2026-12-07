@@ -1,0 +1,211 @@
+.dhero {
+  height: 524rpx;
+  position: relative;
+  flex: none;
+  overflow: hidden;
+}
+.dhero .blob {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.4);
+  filter: blur(40rpx);
+}
+.dhero .b1 { width: 300rpx; height: 300rpx; left: -60rpx; top: -40rpx; }
+.dhero .b2 { width: 240rpx; height: 240rpx; right: -40rpx; bottom: 0; opacity: 0.7; }
+
+.hero-glyph {
+  position: absolute;
+  left: 50%;
+  top: 54%;
+  transform: translate(-50%, -50%);
+  width: 260rpx;
+  height: 260rpx;
+  opacity: 0.96;
+}
+.hero-photo {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.floatbtn {
+  position: absolute;
+  top: 100rpx;
+  left: 28rpx;
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.78);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8rpx 24rpx -12rpx rgba(150, 60, 90, 0.5);
+}
+.floatbtn.r { left: auto; right: 28rpx; }
+
+.detail-body {
+  flex: 1;
+  min-height: 0;
+  background: #FBF6EC;
+  border-radius: 52rpx 52rpx 0 0;
+  margin-top: -48rpx;
+  position: relative;
+  z-index: 4;
+  padding: 40rpx 32rpx 0;
+}
+
+.d-name {
+  font-size: 36rpx;
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: -0.6rpx;
+  display: block;
+}
+
+.d-tags {
+  display: flex;
+  gap: 12rpx;
+  margin-top: 22rpx;
+  flex-wrap: wrap;
+}
+.d-tag {
+  font-size: 21rpx;
+  color: #6B5F57;
+  background: #fff;
+  border-radius: 999rpx;
+  padding: 12rpx 20rpx;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  box-shadow: 0 8rpx 20rpx -16rpx rgba(120, 88, 62, 0.6);
+}
+
+.card {
+  background: #fff;
+  border-radius: 48rpx;
+  padding: 32rpx;
+  margin-top: 26rpx;
+  box-shadow: 0 16rpx 40rpx -24rpx rgba(120, 88, 62, 0.42);
+}
+.card.tight { padding: 4rpx 32rpx; }
+.card-h {
+  font-size: 25rpx;
+  font-weight: 800;
+  color: #3B3230;
+  margin-bottom: 26rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.card-h .hint { font-size: 22rpx; color: #A2978C; font-weight: 600; }
+
+.switch2 {
+  display: flex;
+  gap: 12rpx;
+  background: #F5EEE2;
+  padding: 10rpx;
+  border-radius: 999rpx;
+}
+.ss {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+  padding: 22rpx;
+  border-radius: 999rpx;
+  font-size: 27rpx;
+  color: #8B7F73;
+  font-weight: 700;
+}
+.ss.on {
+  background: #fff;
+  color: #3B3230;
+  box-shadow: 0 6rpx 16rpx -8rpx rgba(120, 88, 62, 0.35);
+}
+.dot { width: 14rpx; height: 14rpx; border-radius: 50%; flex: none; }
+
+.tip {
+  font-size: 22rpx;
+  color: #A2978C;
+  margin-top: 22rpx;
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  font-weight: 600;
+}
+
+/* 时间轴 */
+.tl { position: relative; padding-left: 44rpx; }
+.tl-line {
+  position: absolute;
+  left: 10rpx;
+  top: 20rpx;
+  bottom: 24rpx;
+  width: 4rpx;
+  background: #F1E7D8;
+  border-radius: 4rpx;
+}
+.tl-i {
+  position: relative;
+  margin-bottom: 32rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20rpx;
+}
+.tl-i:last-child { margin-bottom: 0; }
+.tl-i .b { display: block; font-size: 25rpx; font-weight: 800; }
+.tl-i .i { display: block; font-size: 22rpx; color: #A2978C; margin-top: 8rpx; letter-spacing: 0.4rpx; }
+.tl-i .tg {
+  font-size: 20rpx;
+  font-weight: 700;
+  color: #2EA97D;
+  background: #E3F7EE;
+  padding: 8rpx 14rpx;
+  border-radius: 14rpx;
+  flex: none;
+  margin-top: 4rpx;
+}
+.tl-i .tg.g { color: #A2978C; background: #F5EEE2; }
+
+.tl-dot {
+  position: absolute;
+  left: -44rpx;
+  top: 6rpx;
+  width: 20rpx;
+  height: 20rpx;
+  border-radius: 50%;
+  background: #fff;
+  border: 6rpx solid #F0638A;
+}
+.tl-dot.pending { border-color: #DDD1BF; }
+
+.ellip {
+  max-width: 320rpx;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.stat-line {
+  display: flex;
+  justify-content: space-between;
+  font-size: 21rpx;
+  color: #B8AB9C;
+  padding: 30rpx 8rpx 0;
+  font-weight: 600;
+}
+
+.bar {
+  flex: none;
+  display: flex;
+  gap: 18rpx;
+  padding: 20rpx 32rpx;
+  padding-bottom: calc(20rpx + env(safe-area-inset-bottom));
+  background: #FBF6EC;
+  z-index: 6;
+}

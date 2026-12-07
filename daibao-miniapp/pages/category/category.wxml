@@ -1,0 +1,66 @@
+<view class="screen">
+
+  <view class="cat-head" style="padding-top:{{padTop}}px">
+    <text class="t">{{mode === 'manage' ? '类目管理' : '选择类目'}}</text>
+    <view class="x" bindtap="close">
+      <image class="iph iph-16" src="/assets/icons/x_a2978c.png" mode="aspectFit"></image>
+    </view>
+  </view>
+
+  <view class="searchbar">
+    <image class="iph iph-16" src="/assets/icons/search_c4b6a3.png" mode="aspectFit"></image>
+    <input
+      class="sb-input"
+      value="{{keyword}}"
+      placeholder="搜索类目"
+      placeholder-class="inp-ph"
+      bindinput="onSearch" />
+  </view>
+
+  <view class="cat-note">
+    <image class="iph iph-13" src="/assets/icons/info_a2978c.png" mode="aspectFit"></image>
+    <text>按行业大类归类，共 21 类；具体子类目在商品详情里继续选。</text>
+  </view>
+
+  <view class="recent" wx:if="{{recent.length > 0 && !keyword}}">
+    <text class="lb">最近</text>
+    <view
+      class="chip {{selected === item ? 'on' : ''}}"
+      wx:for="{{recent}}"
+      wx:key="*this"
+      data-cat="{{item}}"
+      bindtap="pick">{{item}}</view>
+  </view>
+
+  <scroll-view class="scroll" scroll-y>
+    <view class="cat-grid">
+      <view
+        class="cat {{selected === item.l1 ? 'on' : ''}}"
+        wx:for="{{list}}"
+        wx:key="l1"
+        data-cat="{{item.l1}}"
+        bindtap="pick"
+        bindlongpress="onLongPress">
+        <view class="dot2">{{item.glyph}}</view>
+        <text class="b">{{item.l1}}</text>
+        <text class="i">{{mode === 'manage' ? item.count + ' 件' : item.sub}}</text>
+      </view>
+    </view>
+
+    <view class="cat-foot">
+      <button class="btn btn-p" wx:if="{{mode === 'select'}}" bindtap="confirm">确定</button>
+      <block wx:if="{{mode === 'manage'}}">
+        <button class="btn btn-o" bindtap="addCat">新增行业大类</button>
+        <view class="manage-tip">长按类目卡片可以改名或删除（只影响你自定义的类目）</view>
+      </block>
+    </view>
+
+    <view class="empty" wx:if="{{list.length === 0}}">
+      <text class="e1">没搜到类目</text>
+      <text class="e2">换个词试试，或者用「其他」先存着</text>
+    </view>
+
+    <view style="height:60rpx"></view>
+  </scroll-view>
+
+</view>

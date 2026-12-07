@@ -1,0 +1,64 @@
+.res-head {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  padding: 0 32rpx 0 24rpx;
+  flex: none;
+}
+.res-head .t {
+  font-size: 32rpx;
+  font-weight: 800;
+}
+
+.badge-ok {
+  width: 140rpx;
+  height: 140rpx;
+  border-radius: 50%;
+  background: linear-gradient(140deg, #FFA2BC, #F0638A);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 56rpx auto 32rpx;
+  box-shadow: 0 0 0 18rpx rgba(255, 233, 239, 0.75), 0 24rpx 44rpx -24rpx rgba(240, 99, 138, 0.9);
+}
+
+.res-t {
+  text-align: center;
+  font-size: 40rpx;
+  font-weight: 800;
+  letter-spacing: -0.8rpx;
+}
+.res-s {
+  text-align: center;
+  font-size: 24rpx;
+  color: #A2978C;
+  margin-top: 16rpx;
+  line-height: 1.7;
+  font-weight: 600;
+}
+.res-s text { display: block; }
+
+.res-card {
+  background: #fff;
+  border-radius: 48rpx;
+  padding: 4rpx 28rpx;
+  margin: 40rpx 32rpx 0;
+  box-shadow: 0 16rpx 40rpx -24rpx rgba(120, 88, 62, 0.42);
+}
+.res-card .row {
+  background: transparent;
+  padding: 24rpx 0;
+  margin: 0;
+  border-bottom: 2rpx dashed #EFE5D6;
+  border-radius: 0;
+  box-shadow: none;
+}
+.res-card .row:last-child { border-bottom: 0; }
+
+.btns {
+  padding: 0 32rpx;
+  margin-top: 44rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}

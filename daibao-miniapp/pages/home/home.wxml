@@ -1,0 +1,99 @@
+<view class="screen">
+
+  <!-- 粉色头图 -->
+  <view class="hdr" style="padding-top:{{padTop}}px">
+    <view class="blob b1"></view>
+    <view class="blob b2"></view>
+    <image class="spark s1" src="/assets/icons/spark_ffffff.png" mode="aspectFit"></image>
+    <image class="spark s2" src="/assets/icons/spark_ffffff.png" mode="aspectFit"></image>
+
+    <view class="hdr-main">
+      <view class="hdr-tx">
+        <view class="hello">{{greeting}}，{{name}}</view>
+        <block wx:if="{{unshot > 0}}">
+          <!-- 这个数是全库没拍的（含前几天剩的），别写成「今天」的口径，
+               否则用户按字面理解成今天收的，对不上账 -->
+          <view class="h1">还有 <text class="em">{{unshot}}</text> 件样品</view>
+          <view class="h1">等着拍</view>
+        </block>
+        <block wx:else>
+          <view class="h1">样品都拍完了</view>
+          <view class="h1">去扫件新的吧</view>
+        </block>
+      </view>
+    </view>
+
+    <image class="mascot" src="/assets/bear-sit.png" mode="widthFix"></image>
+  </view>
+
+  <!-- 白色面板上浮 -->
+  <scroll-view class="sheetup" scroll-y enable-flex>
+
+    <view class="stats">
+      <view class="stat">
+        <text class="num hot">{{unshot}}</text>
+        <text class="lb">待拍摄</text>
+      </view>
+      <view class="vd"></view>
+      <view class="stat">
+        <text class="num">{{todayIn}}</text>
+        <text class="lb">今日收样</text>
+      </view>
+      <view class="vd"></view>
+      <view class="stat">
+        <text class="num">{{weekShot}}</text>
+        <text class="lb">本周已拍</text>
+      </view>
+    </view>
+
+    <view class="act pink" bindtap="goScanIn">
+      <view class="chipic"><image class="iph" src="/assets/icons/scan_ffffff.png" mode="aspectFit"></image></view>
+      <view class="act-tx">
+        <text class="b">收样入库</text>
+        <text class="i">扫条形码，自动记类目与时间</text>
+      </view>
+      <image class="iph chev" src="/assets/icons/chev_ffffff.png" mode="aspectFit"></image>
+    </view>
+
+    <view class="act" bindtap="goScanBack">
+      <view class="chipic dark"><image class="iph" src="/assets/icons/camera_ffffff.png" mode="aspectFit"></image></view>
+      <view class="act-tx">
+        <text class="b">扫码回传</text>
+        <text class="i">扫一下，把这件标成已拍摄</text>
+      </view>
+      <image class="iph chev" src="/assets/icons/chev_d4c8b8.png" mode="aspectFit"></image>
+    </view>
+
+    <view class="sec">
+      <view class="t">
+        <image class="iph iph-13 star" src="/assets/icons/star_f5b24e.png" mode="aspectFit"></image>
+        <text>最近收样</text>
+      </view>
+      <view class="more" bindtap="goLibrary">
+        <text>全部</text>
+        <image class="iph iph-11" src="/assets/icons/chev_c4b6a3.png" mode="aspectFit"></image>
+      </view>
+    </view>
+
+    <view class="row" wx:for="{{recent}}" wx:key="id" data-id="{{item.id}}" bindtap="goDetail">
+      <view class="th" style="background:{{item.thumbBg}}">
+        <image wx:if="{{item.hasPhoto}}" class="photo" src="{{item.image_url}}" mode="aspectFill"></image>
+        <image wx:else class="glyph" src="{{item.glyph}}" mode="aspectFit"></image>
+      </view>
+      <view class="row-m">
+        <text class="nm">{{item.nameText}}</text>
+        <text class="sub">{{item.subText}}</text>
+        <text class="sub mcht" wx:if="{{item.merchant}}">{{item.merchant}}</text>
+      </view>
+      <text class="p {{item.badge}}">{{item.statusText}}</text>
+    </view>
+
+    <view class="empty" wx:if="{{loaded && recent.length === 0}}">
+      <text class="e1">还没有收过样</text>
+      <text class="e2">点上面「收样入库」，对准包装上的条形码扫一下</text>
+    </view>
+
+    <view style="height:24rpx"></view>
+  </scroll-view>
+
+</view>

@@ -1,0 +1,132 @@
+/* 商品库页：严格照 v2 设计稿 07 屏
+   头部 = 标题 + (圆形搜索钮 + 粉色扫码胶囊)，两个控件同高、间距 8 像素
+   搜索框 42 像素白胶囊，三档切换 beige 轨道，类目为白底描边 chips
+   列表行两行文字：名称 + 「类目 · 时间 收样」 */
+
+.lib-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 0 32rpx;
+  flex: none;
+}
+.lib-head .left { display: flex; flex-direction: column; min-width: 0; }
+.lib-head .t {
+  font-size: 42rpx;
+  font-weight: 800;
+  letter-spacing: -1rpx;
+  line-height: 1.1;
+}
+.lib-head .sub {
+  font-size: 23rpx;
+  color: #A2978C;
+  margin-top: 12rpx;
+  font-weight: 600;
+}
+
+/* 右侧两个控件：圆形搜索 + 扫码胶囊。
+   整行由 page 的 padding-top 统一让到原生胶囊下方，
+   所以这里不再做横向挤压，尺寸照 v2 设计稿（36 像素）的原比例。 */
+.head-btns {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  flex: none;
+  margin-top: 2rpx;
+}
+.lib-head .iconbtn {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 8rpx 20rpx -14rpx rgba(150, 60, 90, 0.55);
+}
+.btn-scan {
+  height: 64rpx;
+  padding: 0 24rpx;
+  border-radius: 999rpx;
+  font-size: 24rpx;
+  gap: 8rpx;
+  box-shadow: inset 0 2rpx 0 rgba(255, 255, 255, 0.42), 0 8rpx 18rpx -12rpx rgba(240, 99, 138, 0.9);
+}
+
+.searchbar {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  height: 84rpx;
+  background: #fff;
+  border-radius: 999rpx;
+  padding: 0 30rpx;
+  margin: 28rpx 32rpx 0;
+  box-shadow: 0 16rpx 40rpx -24rpx rgba(120, 88, 62, 0.42);
+  flex: none;
+}
+.sb-input {
+  flex: 1;
+  font-size: 25rpx;
+  color: #3B3230;
+  height: 84rpx;
+  line-height: 84rpx;
+}
+.sb-x { padding: 10rpx; display: flex; }
+
+.segpill {
+  display: flex;
+  background: #EFE6D8;
+  border-radius: 999rpx;
+  padding: 8rpx;
+  margin: 28rpx 32rpx 0;
+  flex: none;
+}
+.sg {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4rpx;
+  padding: 18rpx 0;
+  border-radius: 999rpx;
+  font-size: 25rpx;
+  color: #8B7F73;
+  font-weight: 700;
+}
+.sg .em {
+  font-style: normal;
+  font-size: 20rpx;
+  opacity: 0.72;
+}
+.sg.on {
+  background: linear-gradient(120deg, #FF9FBB, #F76C93);
+  color: #fff;
+  box-shadow: 0 12rpx 28rpx -18rpx rgba(240, 99, 138, 0.95);
+}
+.sg.on .em { opacity: 0.85; }
+
+.catrow {
+  display: flex;
+  white-space: nowrap;
+  padding: 26rpx 32rpx 24rpx;
+  flex: none;
+  width: 100%;
+}
+.catrow .chip {
+  flex: none;
+  background: #fff;
+  border: 2rpx solid #EFE5D6;
+  color: #6B5F57;
+  margin-right: 14rpx;
+  font-weight: 700;
+  padding: 14rpx 24rpx;
+}
+.catrow .chip.on {
+  background: linear-gradient(120deg, #FF9FBB, #F76C93);
+  border-color: transparent;
+  color: #fff;
+}
+
+.lib-scroll { flex: 1; min-height: 0; }
+.lib-list { padding: 0 32rpx; }
+/* 设计稿：缩略图 54×54，圆角 15 像素 */
+.lib-list .row { padding: 20rpx; margin-bottom: 18rpx; gap: 22rpx; }
+.lib-list .row .th.big { width: 108rpx; height: 108rpx; border-radius: 30rpx; }

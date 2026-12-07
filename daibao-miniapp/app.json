@@ -1,0 +1,51 @@
+{
+  "pages": [
+    "pages/home/home",
+    "pages/library/library",
+    "pages/mine/mine",
+    "pages/scan/scan",
+    "pages/result/result",
+    "pages/detail/detail",
+    "pages/category/category",
+    "pages/edit/edit",
+    "pages/bcset/bcset",
+    "pages/trash/trash"
+  ],
+  "window": {
+    "navigationStyle": "custom",
+    "navigationBarTitleText": "带货小助手",
+    "navigationBarBackgroundColor": "#FBF6EC",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#FBF6EC",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#BFB4A7",
+    "selectedColor": "#F0638A",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/home/home",
+        "text": "工作台",
+        "iconPath": "assets/icons/home_bfb4a7.png",
+        "selectedIconPath": "assets/icons/home_f0638a.png"
+      },
+      {
+        "pagePath": "pages/library/library",
+        "text": "商品库",
+        "iconPath": "assets/icons/box_bfb4a7.png",
+        "selectedIconPath": "assets/icons/box_f0638a.png"
+      },
+      {
+        "pagePath": "pages/mine/mine",
+        "text": "我的",
+        "iconPath": "assets/icons/user_bfb4a7.png",
+        "selectedIconPath": "assets/icons/user_f0638a.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

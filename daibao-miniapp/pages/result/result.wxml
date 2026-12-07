@@ -1,0 +1,52 @@
+<view class="screen">
+
+  <view class="res-head" style="padding-top:{{padTop}}px">
+    <view class="iconbtn" bindtap="goHome">
+      <image class="iph iph-18" src="/assets/icons/back_3b3230.png" mode="aspectFit"></image>
+    </view>
+    <text class="t">{{mode === 'in' ? '入库结果' : '回传结果'}}</text>
+  </view>
+
+  <scroll-view class="scroll" scroll-y>
+    <view class="badge-ok">
+      <image class="iph" style="width:64rpx;height:64rpx" src="/assets/icons/check_ffffff.png" mode="aspectFit"></image>
+    </view>
+
+    <view class="res-t">{{mode === 'in' ? '已入库 ' : '已回传 '}}{{list.length}} 件</view>
+    <view class="res-s" wx:if="{{mode === 'in'}}">
+      <text>全部标记为「未拍摄」</text>
+      <text>收样时间按每次扫码分别记录</text>
+    </view>
+    <view class="res-s" wx:else>
+      <text>已把这几件标成「已拍摄」</text>
+      <text>收样时间没有被改动</text>
+    </view>
+
+    <view class="res-card" wx:if="{{list.length > 0}}">
+      <view class="row" wx:for="{{list}}" wx:key="id" data-id="{{item.id}}" bindtap="goDetail">
+        <view class="th" style="background:{{item.thumbBg}}">
+          <image wx:if="{{item.hasPhoto}}" class="photo" src="{{item.image_url}}" mode="aspectFill"></image>
+          <image wx:else class="glyph" src="{{item.glyph}}" mode="aspectFit"></image>
+        </view>
+        <view class="row-m">
+          <text class="nm">{{item.nameText}}</text>
+          <text class="sub">{{item.catText}} · {{item.scanText}}</text>
+        </view>
+        <text class="p {{item.badge}}">{{item.statusText}}</text>
+      </view>
+    </view>
+
+    <view class="empty" wx:else>
+      <text class="e1">这次没有新增</text>
+      <text class="e2">可能是重复扫了已有的商品</text>
+    </view>
+
+    <view class="btns">
+      <button class="btn btn-p" bindtap="scanAgain">{{mode === 'in' ? '继续扫码收样' : '继续扫码回传'}}</button>
+      <button class="btn btn-o" bindtap="goHome">返回工作台</button>
+    </view>
+
+    <view style="height:40rpx"></view>
+  </scroll-view>
+
+</view>

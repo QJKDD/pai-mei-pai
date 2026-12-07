@@ -1,0 +1,43 @@
+# ---------- 密钥 / 本地配置（绝不入库） ----------
+.env
+.env.*
+*.local.js
+secrets.json
+secrets/
+_private/
+
+# 真实 AK/SK 只允许存在两个地方，都不在仓库里：
+#   1) 小程序设置页（手机本地 storage）
+#   2) 云函数环境变量 BC_AK / BC_SK
+# 仓库里出现任何 ak/sk 明文都算事故。
+
+# ---------- 微信开发者工具 ----------
+project.private.config.json
+miniprogram_npm/
+node_modules/
+
+# ---------- 系统 / 编辑器 ----------
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log
+
+# ---------- 只在本地保留、不发布 ----------
+_barcode_deps_bak/
+.workbuddy/
+.wbapp_*.genie
+/tools/
+/assets/
+/*.png
+/*.html
+/2026_11_30带货小助手需求分析与实施方案.md
+/daibao-miniapp/2026_11_30带货小助手-用户视角测试报告.md
+
+# 工作区根目录那份 project.config 是本地导入用，不是工程本身
+/project.config.json
+/project.private.config.json
+/make_avatar.py
+
+# 临时文件
+.tmp/

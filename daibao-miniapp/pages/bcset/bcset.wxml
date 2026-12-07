@@ -1,0 +1,253 @@
+<view class="screen">
+
+  <view class="subnav" style="padding-top:{{padTop}}px">
+    <view class="iconbtn" bindtap="goBack">
+      <image class="iph iph-17" src="/assets/icons/back_3b3230.png" mode="aspectFit"></image>
+    </view>
+    <text class="t">条码识别</text>
+  </view>
+
+  <scroll-view class="scroll" scroll-y>
+    <view class="form">
+
+      <view class="hintcard">
+        <view class="hc-ic">
+          <image class="iph" src="/assets/icons/spark_ffffff.png" mode="aspectFit"></image>
+        </view>
+        <view class="hc-tx">
+          <text class="hc-b">扫完自动填好，不用再打字</text>
+          <text class="hc-s">扫到条码就去库里取商品名、商品图、品牌规格，你在确认弹层里只管补个商家。</text>
+        </view>
+      </view>
+
+      <view class="field">
+        <text class="lb">数据来源</text>
+        <view class="chips">
+          <view
+            class="chip {{provider === item.k ? 'on' : ''}}"
+            wx:for="{{providers}}"
+            wx:key="k"
+            data-k="{{item.k}}"
+            bindtap="pickProvider">{{item.n}}</view>
+        </view>
+      </view>
+
+      <block wx:if="{{provider === 'market'}}">
+        <view class="field">
+          <text class="lb">接口地址</text>
+          <input class="inp" value="{{marketUrl}}" bindinput="onMarketUrl"
+            placeholder="https://xxxx.market.alicloudapi.com/xxx" placeholder-class="inp-ph" maxlength="200" />
+        </view>
+        <view class="field">
+          <text class="lb">APPCODE</text>
+          <input class="inp" value="{{appCode}}" bindinput="onAppCode"
+            placeholder="控制台里那串 AppCode" placeholder-class="inp-ph" maxlength="80" />
+        </view>
+        <view class="field">
+          <text class="lb">条码参数名</text>
+          <input class="inp" value="{{marketParam}}" bindinput="onMarketParam"
+            placeholder="code" placeholder-class="inp-ph" maxlength="30" />
+        </view>
+        <view class="field">
+          <text class="lb">请求方式</text>
+          <view class="chips">
+            <view
+              class="chip {{marketMethod === item.k ? 'on' : ''}}"
+              wx:for="{{methods}}"
+              wx:key="k"
+              data-k="{{item.k}}"
+              bindtap="pickMethod">{{item.n}}</view>
+          </view>
+        </view>
+        <view class="field">
+          <text class="lb">报文格式</text>
+          <view class="chips">
+            <view
+              class="chip {{marketBody === item.k ? 'on' : ''}}"
+              wx:for="{{bodies}}"
+              wx:key="k"
+              data-k="{{item.k}}"
+              bindtap="pickBody">{{item.n}}</view>
+          </view>
+        </view>
+        <view class="note">
+          云市场这家按次小额买（100 次约 2 元），不像极速数据要一次买 1 万次。
+          <text class="em">先点下面的「测一条」</text>：通不通、有没有图，试出来再下单。
+          参数名和报文格式照商品页的「请求示例」抄，各家不一样。
+        </view>
+      </block>
+
+      <block wx:elif="{{provider === 'jisu'}}">
+        <view class="field">
+          <text class="lb">appkey</text>
+          <input class="inp" value="{{key}}" bindinput="onKey"
+            placeholder="极速数据控制台里那串 appkey" placeholder-class="inp-ph" maxlength="64" />
+        </view>
+        <view class="note">这家带图片（pic 字段），但官网只有 160 元 / 1 万次一档，没有小额。按次计费，查不到也扣次，所以查空的条码这边会记 6 小时，不重复花钱。</view>
+      </block>
+
+      <block wx:elif="{{provider === 'mxnzp'}}">
+        <view class="field">
+          <text class="lb">app_id</text>
+          <input class="inp" value="{{rollAppId}}" bindinput="onRollAppId"
+            placeholder="Roll 数据小程序里拿到的 app_id" placeholder-class="inp-ph" maxlength="64" />
+        </view>
+        <view class="field">
+          <text class="lb">app_secret</text>
+          <input class="inp" value="{{appSecret}}" bindinput="onAppSecret"
+            placeholder="对应的 app_secret" placeholder-class="inp-ph" maxlength="64" />
+        </view>
+        <view class="note">这家免费额度大，但只给名称、品牌、厂商、规格，<text class="em">不给图片</text>，界面会继续显示品类图标。</view>
+      </block>
+
+      <block wx:elif="{{provider === 'cloud'}}">
+        <view class="buycard">
+          <text class="bc-t">百度云市场 · 商品条码查询</text>
+          <text class="bc-s">就是你买的 9e886a35 那个包（50 次 ¥0、800 次 ¥10、1 万次 ¥88），实测能返商品图。这家要 AK/SK 做签名，签名只能在服务端算，所以走微信云开发的云函数——<text class="em">小程序里不存密钥</text>。</text>
+          <text class="bc-s">当前 AppID：{{appId || '未取到'}}</text>
+        </view>
+
+        <view class="field">
+          <text class="lb">云函数名</text>
+          <input class="inp" value="{{cloudFn}}" bindinput="onCloudFn"
+            placeholder="barcode" placeholder-class="inp-ph" maxlength="30" />
+        </view>
+
+        <view class="field">
+          <text class="lb">云环境 ID（选填）</text>
+          <input class="inp" value="{{env}}" bindinput="onEnv"
+            placeholder="账号下只有一套环境就留空；有多套就填要连的那套" placeholder-class="inp-ph" maxlength="40" />
+        </view>
+
+        <view class="diagrow" bindtap="diagnose">
+          <text class="dg-t">连不上云函数？点这诊断</text>
+          <text class="dg-s">会随便调一个不存在的函数名，用它分出「云环境没通」还是「函数名不对」，不花云函数费用</text>
+        </view>
+
+        <view class="field">
+          <text class="lb">Access Key</text>
+          <input class="inp" value="{{ak}}" bindinput="onAk"
+            placeholder="百度云市场控制台给的 Access Key" placeholder-class="inp-ph" maxlength="80" />
+        </view>
+        <view class="field">
+          <text class="lb">Secret Key</text>
+          <input class="inp" value="{{sk}}" bindinput="onSk" password
+            placeholder="对应的 Secret Key" placeholder-class="inp-ph" maxlength="80" />
+        </view>
+        <view class="note">
+          填在这儿就不用再去云开发控制台配环境变量，请求时把 AK/SK 交给云函数算签名。
+          代价是密钥存在手机本地，<text class="em">别把这台手机借人</text>；
+          想更稳妥就留空，走下面那套环境变量。
+        </view>
+
+        <view class="steps">
+          <text class="st-t">还差两步</text>
+          <view class="st">
+            <text class="st-n">1</text>
+            <text class="st-x">开发者工具点左上「云开发」，开通一个环境（按量付费，有免费额度）</text>
+          </view>
+          <view class="st">
+            <text class="st-n">2</text>
+            <text class="st-x">右键 cloudfunctions/barcode → 上传并部署 → 所有文件（整个函数只有 3 个文件，不用装依赖）</text>
+          </view>
+        </view>
+
+        <view class="envex">
+          <view class="ev-h">
+            <text class="ev-t">不想填在上面？改用环境变量</text>
+            <text class="ev-cp" bindtap="copyEnv">复制</text>
+          </view>
+          <view class="ev-row">
+            <text class="ev-k">BC_PROVIDER</text>
+            <text class="ev-v">baidu</text>
+          </view>
+          <view class="ev-row">
+            <text class="ev-k">BC_AK</text>
+            <text class="ev-v">控制台那串 Access Key</text>
+          </view>
+          <view class="ev-row">
+            <text class="ev-k">BC_SK</text>
+            <text class="ev-v">对应的 Secret Key</text>
+          </view>
+          <text class="ev-f">位置：云开发控制台 → 云函数 → barcode → 配置 → 环境变量。填了环境变量，上面两个框留空就行。
+网关和路径已按这家写进代码默认值（barcode100.api.bdymkt.com / getBarcode），不用另配。</text>
+        </view>
+
+        <view class="note">
+          两边都弄好后点「测一条」，出名称、出图就算通了。报错会带上微信的 errCode 和原始报文，对着下面这张表看。
+        </view>
+
+        <view class="card fix">
+          <view class="li">
+            <text class="b">-501000 函数不存在</text>
+            <text class="s">两个地方要对上：① 函数名就是 cloudfunctions 下的文件夹名（默认 barcode），控制台里看到的名字要和这里一字不差；② 函数建在哪套云环境，小程序连的是不是同一套，有多套就在上面填「云环境 ID」。</text>
+          </view>
+          <view class="li">
+            <text class="b">-504002 / Cannot find module</text>
+            <text class="s">云端还跑着旧代码。现在的函数只有 index.js + bce.js，一个 npm 包都不依赖，右键「上传并部署 → 所有文件」重传一次就没了。</text>
+          </view>
+          <view class="li">
+            <text class="b">-601001 环境不存在</text>
+            <text class="s">「云环境 ID」填错了。云开发控制台左上角那串（形如 prod-8gxxxxx）就是，留空表示用默认环境。</text>
+          </view>
+          <view class="li">
+            <text class="b">提示「没配 AK/SK」</text>
+            <text class="s">这是云函数真的跑起来了、但拿不到密钥：要么上面两个框填上，要么配云函数环境变量 BC_AK / BC_SK。</text>
+          </view>
+        </view>
+      </block>
+
+      <view class="note plain" wx:else>不开启也能用：扫完手动填一次名称，这个条码会被记住，下次同一件直接认出来。</view>
+
+      <view class="testcard">
+        <view class="tc-h">
+          <text class="tc-b">测一条</text>
+          <text class="tc-s">用 6902538005141 试，能出名称就说明通了</text>
+        </view>
+        <view class="tc-row">
+          <input class="inp" value="{{testCode}}" bindinput="onTestCode"
+            placeholder="输入条码" placeholder-class="inp-ph" maxlength="20" />
+          <button class="tc-btn" bindtap="runTest" loading="{{testing}}">测</button>
+        </view>
+
+        <view class="tc-res" wx:if="{{testRes}}">
+          <view class="tc-img">
+            <image wx:if="{{testRes.image}}" class="ph" src="{{testRes.image}}" mode="aspectFill"></image>
+            <image wx:else class="iph iph-18" src="/assets/icons/box_f0638a.png" mode="aspectFit"></image>
+          </view>
+          <view class="tc-tx">
+            <text class="tc-name">{{testRes.name || '没取到名称'}}</text>
+            <text class="tc-sub">{{testMsg}}</text>
+          </view>
+        </view>
+        <view class="tc-res err" wx:elif="{{testMsg}}">
+          <text class="tc-sub">{{testMsg}}</text>
+          <text class="tc-cp" bindtap="copyErr">复制这段报错</text>
+        </view>
+      </view>
+
+      <view class="sect2">三个必须先知道的坑</view>
+      <view class="card">
+        <view class="li">
+          <text class="b">1. 域名白名单（走云函数的不用配）</text>
+          <text class="s">百度这家走云函数，接口和图都是云端去取，小程序后台一个域名都不用加。只有选了「阿里云市场」「极速数据」这种前端直连的，才要在小程序后台 → 开发管理 → 服务器域名里加 request 合法域名（接口网关）。开发者工具默认不校验，电脑上能跑不代表手机上能跑。</text>
+        </view>
+        <view class="li">
+          <text class="b">2. 图链是 http，小程序不肯显示</text>
+          <text class="s">百度返回的图链是 http，从基础库 3.x 起 &lt;image&gt; 直接拒绝加载，前端 wx.request 请求 http 域名正式版也会被拦。所以图统一交给云函数取回来、存成本机文件再显示，第二次扫同一件不会重复下载。存不下来就退回品类图标，记录本身不受影响。</text>
+        </view>
+        <view class="li">
+          <text class="b">3. 查空也会扣次</text>
+          <text class="s">云市场和极速数据都是按调用扣次，条码不存在照样算一次。这边查不到的条码只记 6 小时，别对着一个查不到的条码反复点「测」。</text>
+        </view>
+      </view>
+
+      <view style="height:40rpx"></view>
+    </view>
+  </scroll-view>
+
+  <view class="bar">
+    <button class="btn btn-p" bindtap="save">保存</button>
+  </view>
+
+</view>

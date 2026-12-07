@@ -1,0 +1,130 @@
+<view class="screen" wx:if="{{item}}">
+
+  <view class="dhero" style="background:{{item.thumbBg}}">
+    <view class="blob b1"></view>
+    <view class="blob b2"></view>
+
+    <image
+      wx:if="{{item.hasPhoto}}"
+      class="hero-photo"
+      src="{{item.image_url}}"
+      mode="aspectFill"
+      bindtap="previewPhoto"></image>
+    <image wx:else class="hero-glyph" src="{{item.glyph}}" mode="aspectFit"></image>
+
+    <view class="floatbtn" style="top:{{navTop}}px" bindtap="goBack">
+      <image class="iph iph-17" src="/assets/icons/back_3b3230.png" mode="aspectFit"></image>
+    </view>
+    <view class="floatbtn r" style="top:{{navTop}}px" bindtap="openMore">
+      <image class="iph iph-17" src="/assets/icons/more_3b3230.png" mode="aspectFit"></image>
+    </view>
+  </view>
+
+  <scroll-view class="detail-body" scroll-y>
+    <text class="d-name">{{item.nameText}}</text>
+
+    <view class="d-tags">
+      <view class="d-tag">{{item.catText}}</view>
+      <view class="d-tag">
+        <image class="iph iph-12" src="/assets/icons/barcode_6b5f57.png" mode="aspectFit"></image>
+        <text>{{item.barcode || '无条码'}}</text>
+      </view>
+      <view class="d-tag">
+        <image class="iph iph-12" src="/assets/icons/clock_6b5f57.png" mode="aspectFit"></image>
+        <text>{{item.scanText}} 收样</text>
+      </view>
+    </view>
+
+    <!-- 状态切换 -->
+    <view class="card">
+      <view class="card-h">
+        <text>拍摄状态</text>
+        <text class="hint">点一下即可切换</text>
+      </view>
+      <view class="switch2">
+        <view class="ss {{item.status === 'unshot' ? 'on' : ''}}" data-s="unshot" bindtap="switchStatus">
+          <view class="dot" style="background:#F5B24E"></view>
+          <text>未拍摄</text>
+        </view>
+        <view class="ss {{item.status === 'shot' ? 'on' : ''}}" data-s="shot" bindtap="switchStatus">
+          <view class="dot" style="background:#3FC79A"></view>
+          <text>已拍摄</text>
+        </view>
+      </view>
+      <view class="tip">
+        <image class="iph iph-12" src="/assets/icons/info_a2978c.png" mode="aspectFit"></image>
+        <text>忘了扫码也能在这里直接改，改完自动记时间</text>
+      </view>
+    </view>
+
+    <!-- 时间记录 -->
+    <view class="card">
+      <view class="card-h"><text>时间记录</text></view>
+      <view class="tl">
+        <view class="tl-line"></view>
+        <view class="tl-i">
+          <view class="tl-dot"></view>
+          <view class="tx">
+            <text class="b">收样入库</text>
+            <text class="i">{{item.fullScan}}</text>
+          </view>
+          <text class="tg">扫码</text>
+        </view>
+        <view class="tl-i">
+          <view class="tl-dot {{item.status === 'shot' ? '' : 'pending'}}"></view>
+          <view class="tx">
+            <text class="b">拍摄视频</text>
+            <text class="i">{{item.status === 'shot' ? item.fullShot : '还没拍'}}</text>
+          </view>
+          <text class="tg {{item.status === 'shot' ? '' : 'g'}}">{{item.status === 'shot' ? '已完成' : '待完成'}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 商家 / 备注 -->
+    <view class="card tight">
+      <view class="meta" bindtap="editMerchant">
+        <text class="k">寄样商家</text>
+        <view class="v">
+          <text>{{item.merchantText}}</text>
+          <image class="iph iph-13" src="/assets/icons/chev_c4b6a3.png" mode="aspectFit"></image>
+        </view>
+      </view>
+      <view class="meta" bindtap="editSpec">
+        <text class="k">品牌规格</text>
+        <view class="v">
+          <text>{{specText}}</text>
+          <image class="iph iph-13" src="/assets/icons/chev_c4b6a3.png" mode="aspectFit"></image>
+        </view>
+      </view>
+      <view class="meta" bindtap="goEdit">
+        <text class="k">备注</text>
+        <view class="v">
+          <text class="ellip">{{item.note || '未填写'}}</text>
+          <image class="iph iph-13" src="/assets/icons/chev_c4b6a3.png" mode="aspectFit"></image>
+        </view>
+      </view>
+    </view>
+
+    <view class="stat-line">
+      <text>被扫 {{item.scan_count || 1}} 次</text>
+      <text>更新于 {{item.updatedText}}</text>
+    </view>
+
+    <view style="height:200rpx"></view>
+  </scroll-view>
+
+  <view class="bar">
+    <button class="btn btn-o" style="flex:0.55" bindtap="goEdit">编辑</button>
+    <button class="btn btn-p" style="flex:1" bindtap="toggleFromBar">{{item.status === 'shot' ? '标记为未拍摄' : '标记为已拍摄'}}</button>
+  </view>
+
+</view>
+
+<view class="screen" wx:else>
+  <view class="empty" style="padding-top:300rpx">
+    <text class="e1">这件商品不见了</text>
+    <text class="e2">可能已经被删掉，回商品库看看</text>
+    <button class="btn btn-p" style="width:360rpx;margin:40rpx auto 0" bindtap="goBack">返回</button>
+  </view>
+</view>

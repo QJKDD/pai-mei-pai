@@ -1,0 +1,25 @@
+.tip-line {
+  font-size: 22rpx;
+  color: #A2978C;
+  padding: 28rpx 36rpx 8rpx;
+  font-weight: 600;
+}
+.list { padding: 16rpx 32rpx 0; }
+
+.acts {
+  display: flex;
+  gap: 14rpx;
+  margin-top: 10rpx;
+}
+.mini {
+  font-size: 21rpx;
+  font-weight: 700;
+  color: #F0638A;
+  background: #FFE9EF;
+  border-radius: 999rpx;
+  padding: 10rpx 22rpx;
+}
+.mini.danger {
+  color: #A32D2D;
+  background: #FBEAEA;
+}

@@ -1,0 +1,133 @@
+.cat-head {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  padding: 0 32rpx;
+  flex: none;
+}
+.cat-head .t {
+  font-size: 38rpx;
+  font-weight: 800;
+  letter-spacing: -0.8rpx;
+}
+.cat-head .x {
+  margin-left: auto;
+  width: 68rpx;
+  height: 68rpx;
+  border-radius: 50%;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 16rpx 40rpx -28rpx rgba(120, 88, 62, 0.42);
+}
+
+.searchbar {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  height: 84rpx;
+  background: #fff;
+  border-radius: 999rpx;
+  padding: 0 30rpx;
+  margin: 28rpx 32rpx 0;
+  box-shadow: 0 16rpx 40rpx -24rpx rgba(120, 88, 62, 0.42);
+  flex: none;
+}
+.sb-input {
+  flex: 1;
+  font-size: 25rpx;
+  color: #3B3230;
+  height: 84rpx;
+  line-height: 84rpx;
+}
+
+.cat-note {
+  display: flex;
+  gap: 14rpx;
+  align-items: flex-start;
+  font-size: 22rpx;
+  color: #6B5F57;
+  margin: 26rpx 32rpx 0;
+  line-height: 1.6;
+  background: #FFF6E9;
+  border: 2rpx dashed #F0DCC0;
+  border-radius: 28rpx;
+  padding: 20rpx 24rpx;
+  font-weight: 600;
+  flex: none;
+}
+
+.recent {
+  display: flex;
+  gap: 14rpx;
+  padding: 28rpx 32rpx 4rpx;
+  flex-wrap: wrap;
+  align-items: center;
+  flex: none;
+}
+.recent .lb {
+  font-size: 22rpx;
+  color: #A2978C;
+  font-weight: 700;
+  margin-right: 4rpx;
+}
+.recent .chip { padding: 12rpx 22rpx; font-size: 23rpx; }
+
+.cat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18rpx;
+  padding: 24rpx 32rpx 0;
+}
+.cat {
+  background: #fff;
+  border: 3rpx solid transparent;
+  border-radius: 44rpx;
+  padding: 26rpx 12rpx;
+  text-align: center;
+  box-shadow: 0 16rpx 40rpx -28rpx rgba(120, 88, 62, 0.42);
+}
+.cat.on {
+  border-color: #FB7A9B;
+  background: #FFF6F9;
+}
+.cat .dot2 {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 22rpx;
+  background: #F5EEE2;
+  color: #8B7F73;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16rpx;
+  font-size: 25rpx;
+  font-weight: 800;
+}
+.cat.on .dot2 {
+  background: linear-gradient(140deg, #FFA2BC, #F0638A);
+  color: #fff;
+}
+.cat .b {
+  display: block;
+  font-size: 24rpx;
+  font-weight: 800;
+}
+.cat .i {
+  display: block;
+  font-size: 20rpx;
+  color: #A2978C;
+  margin-top: 8rpx;
+  font-weight: 600;
+}
+
+.cat-foot { padding: 36rpx 32rpx 26rpx; }
+.manage-tip {
+  font-size: 21rpx;
+  color: #A2978C;
+  text-align: center;
+  margin-top: 22rpx;
+  line-height: 1.6;
+  font-weight: 600;
+}

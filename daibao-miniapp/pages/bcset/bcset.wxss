@@ -1,0 +1,325 @@
+.form { padding: 32rpx 32rpx 0; }
+
+/* ---------- 顶部说明卡 ---------- */
+.hintcard {
+  display: flex;
+  gap: 20rpx;
+  align-items: flex-start;
+  background: linear-gradient(126deg, #FFE3EA 0%, #FFF1F4 100%);
+  border-radius: 40rpx;
+  padding: 26rpx;
+  margin-bottom: 34rpx;
+}
+.hc-ic {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 24rpx;
+  background: linear-gradient(126deg, #FF9FBB, #F76C93);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  box-shadow: 0 12rpx 24rpx -14rpx rgba(240, 99, 138, 0.95);
+}
+.hc-tx { flex: 1; min-width: 0; }
+.hc-b {
+  display: block;
+  font-size: 27rpx;
+  font-weight: 800;
+  color: #3B3230;
+  margin-bottom: 10rpx;
+}
+.hc-s {
+  display: block;
+  font-size: 22rpx;
+  color: #8B6B72;
+  line-height: 1.65;
+  font-weight: 600;
+}
+
+/* ---------- 说明文字 ---------- */
+.note {
+  font-size: 22rpx;
+  color: #A2978C;
+  line-height: 1.7;
+  margin: -12rpx 0 32rpx;
+  font-weight: 600;
+}
+.note.plain {
+  background: #F7F2E8;
+  border-radius: 24rpx;
+  padding: 22rpx 24rpx;
+  margin: 0 0 32rpx;
+}
+.note .em { color: #F0638A; font-weight: 700; }
+
+/* ---------- 云函数环境变量说明 ---------- */
+.envex {
+  background: #F7F2E8;
+  border-radius: 28rpx;
+  padding: 24rpx;
+  margin: -8rpx 0 32rpx;
+}
+.envex text { display: block; font-weight: 600; }
+.ev-t {
+  font-size: 23rpx;
+  font-weight: 800;
+  color: #3B3230;
+  margin-bottom: 14rpx;
+}
+.ev-l {
+  font-size: 21rpx;
+  color: #A2978C;
+  margin-top: 12rpx;
+}
+.ev-c {
+  font-size: 21rpx;
+  color: #6B5F57;
+  line-height: 1.7;
+  word-break: break-all;
+}
+.ev-f {
+  font-size: 20rpx;
+  color: #B8AB9C;
+  margin-top: 14rpx;
+  line-height: 1.6;
+}
+
+/* 百度云市场：说明卡 + 三步 + 逐行变量 */
+.buycard {
+  background: #FFF6F9;
+  border: 3rpx solid #FFE0E9;
+  border-radius: 28rpx;
+  padding: 24rpx;
+  margin: -8rpx 0 32rpx;
+}
+.buycard text { display: block; font-weight: 600; }
+.bc-t { font-size: 25rpx; font-weight: 800; color: #3B3230; margin-bottom: 10rpx; }
+.bc-s { font-size: 21rpx; color: #8B7F73; line-height: 1.7; }
+.bc-s .em { color: #F0638A; font-weight: 700; }
+
+.diagrow {
+  background: #F1F7FF;
+  border: 3rpx solid #DCE9FB;
+  border-radius: 24rpx;
+  padding: 20rpx 24rpx;
+  margin: -6rpx 0 32rpx;
+}
+.diagrow .dg-t {
+  display: block;
+  font-size: 23rpx;
+  font-weight: 800;
+  color: #3A5A8C;
+}
+.diagrow .dg-s {
+  display: block;
+  font-size: 20rpx;
+  color: #7C8FA8;
+  line-height: 1.6;
+  margin-top: 6rpx;
+  font-weight: 600;
+}
+
+.steps { margin: -8rpx 0 32rpx; }
+.st-t {
+  display: block;
+  font-size: 23rpx;
+  font-weight: 800;
+  color: #3B3230;
+  margin-bottom: 16rpx;
+}
+.st {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 14rpx;
+}
+.st-n {
+  flex: none;
+  width: 34rpx;
+  height: 34rpx;
+  border-radius: 50%;
+  background: #F5EEE2;
+  color: #8B7F73;
+  font-size: 20rpx;
+  font-weight: 800;
+  text-align: center;
+  line-height: 34rpx;
+  margin-right: 14rpx;
+}
+.st-x {
+  flex: 1;
+  font-size: 21rpx;
+  color: #6B5F57;
+  line-height: 1.6;
+  font-weight: 600;
+}
+
+.ev-h {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12rpx;
+}
+.ev-h .ev-t { margin-bottom: 0; }
+.ev-cp {
+  font-size: 20rpx;
+  font-weight: 800;
+  color: #F0638A;
+  background: #FFEFF4;
+  border-radius: 999rpx;
+  padding: 8rpx 22rpx;
+}
+.ev-row {
+  display: flex;
+  align-items: baseline;
+  padding: 10rpx 0;
+  border-top: 2rpx solid #EFE7D8;
+}
+.ev-k {
+  flex: none;
+  width: 200rpx;
+  font-size: 21rpx;
+  font-weight: 800;
+  color: #3B3230;
+  word-break: break-all;
+}
+.ev-v {
+  flex: 1;
+  font-size: 21rpx;
+  color: #6B5F57;
+  word-break: break-all;
+}
+
+/* ---------- 测一条 ---------- */
+.testcard {
+  background: #fff;
+  border-radius: 40rpx;
+  padding: 26rpx;
+  margin-bottom: 34rpx;
+  box-shadow: 0 16rpx 40rpx -30rpx rgba(120, 88, 62, 0.6);
+}
+.tc-h { margin-bottom: 20rpx; }
+.tc-b {
+  display: block;
+  font-size: 26rpx;
+  font-weight: 800;
+  color: #3B3230;
+}
+.tc-s {
+  display: block;
+  font-size: 21rpx;
+  color: #A2978C;
+  margin-top: 8rpx;
+  font-weight: 600;
+}
+.tc-row { display: flex; gap: 14rpx; align-items: center; }
+.tc-row .inp { flex: 1; }
+.tc-btn {
+  flex: none;
+  width: 104rpx;
+  height: 88rpx;
+  border-radius: 24rpx;
+  border: 0;
+  background: #F7F2E8;
+  color: #6B5F57;
+  font-size: 27rpx;
+  font-weight: 800;
+  line-height: 88rpx;
+  padding: 0;
+  margin: 0;
+}
+.tc-btn:active { opacity: 0.75; }
+
+.tc-res {
+  display: flex;
+  gap: 18rpx;
+  align-items: center;
+  background: #FAF5EC;
+  border-radius: 28rpx;
+  padding: 18rpx;
+  margin-top: 20rpx;
+}
+.tc-res.err { display: block; background: #FFF6E9; }
+.tc-img {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 24rpx;
+  background: #F1E8DA;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  overflow: hidden;
+}
+.tc-img .ph { width: 100%; height: 100%; }
+.tc-tx { flex: 1; min-width: 0; }
+.tc-name {
+  display: block;
+  font-size: 25rpx;
+  font-weight: 800;
+  color: #3B3230;
+  line-height: 1.4;
+}
+.tc-cp {
+  display: inline-block;
+  margin-top: 14rpx;
+  font-size: 20rpx;
+  font-weight: 800;
+  color: #F0638A;
+  background: #FFEFF4;
+  border-radius: 999rpx;
+  padding: 8rpx 22rpx;
+}
+.tc-sub {
+  display: block;
+  font-size: 21rpx;
+  color: #8B7F73;
+  margin-top: 8rpx;
+  line-height: 1.6;
+  font-weight: 600;
+  /* 云函数的报错带 errCode 和原始报文，要能换行看全 */
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+/* ---------- 坑位卡 ---------- */
+.sect2 {
+  font-size: 23rpx;
+  color: #A2978C;
+  font-weight: 700;
+  margin: 0 0 18rpx 8rpx;
+}
+.card {
+  background: #fff;
+  border-radius: 40rpx;
+  padding: 8rpx 26rpx;
+  box-shadow: 0 16rpx 40rpx -30rpx rgba(120, 88, 62, 0.6);
+}
+.li { padding: 22rpx 0; }
+.li + .li { border-top: 2rpx dashed #EFE5D6; }
+
+/* 报错对照表：紧跟在说明后面，别贴着「测一条」卡 */
+.card.fix { margin: 0 0 34rpx; }
+.li .b {
+  display: block;
+  font-size: 25rpx;
+  font-weight: 800;
+  color: #3B3230;
+  margin-bottom: 8rpx;
+}
+.li .s {
+  display: block;
+  font-size: 22rpx;
+  color: #8B7F73;
+  line-height: 1.7;
+  font-weight: 600;
+}
+
+/* ---------- 底栏 ---------- */
+.bar {
+  flex: none;
+  display: flex;
+  padding: 20rpx 32rpx;
+  padding-bottom: calc(20rpx + env(safe-area-inset-bottom));
+  background: #FBF6EC;
+}

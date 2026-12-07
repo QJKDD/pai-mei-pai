@@ -1,0 +1,38 @@
+<view class="screen">
+
+  <view class="subnav" style="padding-top:{{padTop}}px">
+    <view class="iconbtn" bindtap="goBack">
+      <image class="iph iph-17" src="/assets/icons/back_3b3230.png" mode="aspectFit"></image>
+    </view>
+    <text class="t">回收站</text>
+  </view>
+
+  <scroll-view class="scroll" scroll-y>
+    <view class="tip-line">删掉的商品会留在这里，随时可以恢复。</view>
+
+    <view class="list">
+      <view class="row" wx:for="{{list}}" wx:key="id">
+        <view class="th" style="background:{{item.thumbBg}}">
+          <image wx:if="{{item.hasPhoto}}" class="photo" src="{{item.image_url}}" mode="aspectFill"></image>
+          <image wx:else class="glyph" src="{{item.glyph}}" mode="aspectFit"></image>
+        </view>
+        <view class="row-m">
+          <text class="nm">{{item.nameText}}</text>
+          <text class="sub">{{item.subText}}</text>
+          <view class="acts">
+            <view class="mini" data-id="{{item.id}}" bindtap="restore">恢复</view>
+            <view class="mini danger" data-id="{{item.id}}" bindtap="purge">彻底删除</view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="empty" wx:if="{{list.length === 0}}">
+      <text class="e1">回收站是空的</text>
+      <text class="e2">删掉的商品会先放这里</text>
+    </view>
+
+    <view style="height:60rpx"></view>
+  </scroll-view>
+
+</view>

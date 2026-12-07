@@ -1,0 +1,7 @@
+{
+  "name": "barcode",
+  "version": "1.0.0",
+  "description": "条码 → 商品资料代理。只发 HTTP、不碰数据库和 openid，所以不依赖任何 npm 包（不用 wx-server-sdk，避免云端依赖装不全）",
+  "main": "index.js",
+  "dependencies": {}
+}

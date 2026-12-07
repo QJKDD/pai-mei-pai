@@ -1,0 +1,177 @@
+<view class="screen">
+
+  <view class="mhead" style="padding-top:{{padTop}}px">
+    <view class="blob b1"></view>
+    <view class="blob b2"></view>
+    <view class="ava">{{initial}}</view>
+    <view class="ming">
+      <text class="nm">{{nickname}}</text>
+      <text class="sub">样品管理一直在本机，不上传服务器</text>
+    </view>
+    <view class="edit-nick" bindtap="editNick">改名</view>
+  </view>
+
+  <scroll-view class="sheetup" scroll-y>
+    <view class="pstats">
+      <view class="ps-head">
+        <view class="segs">
+          <view
+            class="seg {{period === item.k ? 'on' : ''}}"
+            wx:for="{{periods}}"
+            wx:key="k"
+            data-k="{{item.k}}"
+            bindtap="pickPeriod">{{item.n}}</view>
+        </view>
+        <view class="pn-now {{rangeCurrent ? 'on' : ''}}" bindtap="backToday">
+          {{rangeCurrent ? '当前' : '回到今天'}}
+        </view>
+      </view>
+
+      <view class="pnav">
+        <view class="pnb" data-delta="-1" bindtap="shiftRange">
+          <image class="iph iph-13 rot180" src="/assets/icons/chev_c4b6a3.png" mode="aspectFit"></image>
+        </view>
+        <picker
+          class="pnp"
+          mode="date"
+          fields="{{pickerFields}}"
+          value="{{pickerValue}}"
+          start="{{pickerStart}}"
+          end="{{pickerEnd}}"
+          bindchange="onPickDate">
+          <view class="pnt">
+            <text class="pnt-lb">{{rangeLabel}}</text>
+            <text class="pnt-tip">点击选任意{{period === 'week' ? '一周' : (period === 'month' ? '一月' : '一年')}}</text>
+          </view>
+        </picker>
+        <view class="pnb {{canNext ? '' : 'dis'}}" data-delta="1" bindtap="shiftRange">
+          <image class="iph iph-13" src="/assets/icons/chev_c4b6a3.png" mode="aspectFit"></image>
+        </view>
+      </view>
+
+      <view class="stats">
+        <view class="stat">
+          <text class="num">{{per.inCount}}</text>
+          <text class="lb">收样</text>
+        </view>
+        <view class="vd"></view>
+        <view class="stat">
+          <text class="num">{{per.shotCount}}</text>
+          <text class="lb">已拍</text>
+        </view>
+        <view class="vd"></view>
+        <view class="stat">
+          <text class="num hot">{{per.leftCount}}</text>
+          <text class="lb">还没拍</text>
+        </view>
+      </view>
+      <view class="ps-foot">
+        <text>全库共 {{stats.total}} 件 · 还有 {{stats.unshot}} 件没拍</text>
+        <text class="ps-note">「收样」是这段时间收进来的，「已拍」是这段时间拍掉的，两个数不是同一批货</text>
+      </view>
+    </view>
+
+    <view class="sect">样品与数据</view>
+    <view class="menu">
+      <view class="mi" bindtap="goCategory">
+        <text class="mi-t">品类管理</text>
+        <text class="mi-s">共 {{catCount}} 个行业大类</text>
+        <image class="iph iph-13" src="/assets/icons/chev_c4b6a3.png" mode="aspectFit"></image>
+      </view>
+      <view class="mi" bindtap="exportCsv">
+        <text class="mi-t">导出数据</text>
+        <text class="mi-s">CSV，Excel 直接开，能改</text>
+        <image class="iph iph-13" src="/assets/icons/chev_c4b6a3.png" mode="aspectFit"></image>
+      </view>
+      <view class="mi" bindtap="exportBackupFile">
+        <text class="mi-t">导出备份文件</text>
+        <text class="mi-s">整份打包，含回收站和设置</text>
+        <image class="iph iph-13" src="/assets/icons/chev_c4b6a3.png" mode="aspectFit"></image>
+      </view>
+      <view class="mi" bindtap="importData">
+        <text class="mi-t">导入数据</text>
+        <text class="mi-s">从聊天记录选 CSV 或 .json</text>
+        <image class="iph iph-13" src="/assets/icons/chev_c4b6a3.png" mode="aspectFit"></image>
+      </view>
+      <view class="mi" bindtap="doBackup">
+        <text class="mi-t">备份到云端</text>
+        <text class="mi-s">{{backupText}}</text>
+        <image class="iph iph-13" src="/assets/icons/chev_c4b6a3.png" mode="aspectFit"></image>
+      </view>
+      <view class="mi" bindtap="doRestore">
+        <text class="mi-t">从云端恢复</text>
+        <text class="mi-s">换手机后点这个，文字和商品图一起回来</text>
+        <image class="iph iph-13" src="/assets/icons/chev_c4b6a3.png" mode="aspectFit"></image>
+      </view>
+      <view class="mi" bindtap="goTrash">
+        <text class="mi-t">回收站</text>
+        <text class="mi-s">{{trashCount}} 件待恢复</text>
+        <image class="iph iph-13" src="/assets/icons/chev_c4b6a3.png" mode="aspectFit"></image>
+      </view>
+    </view>
+
+    <view class="sect">设置</view>
+    <view class="menu">
+      <view class="mi">
+        <text class="mi-t">扫码后自动继续</text>
+        <switch checked="{{autoContinue}}" color="#F0638A" bindchange="toggleAuto" />
+      </view>
+      <view class="mi" bindtap="goBcset">
+        <text class="mi-t">条码识别</text>
+        <text class="mi-s">{{apiText}}</text>
+        <image class="iph iph-13" src="/assets/icons/chev_c4b6a3.png" mode="aspectFit"></image>
+      </view>
+      <view class="mi" bindtap="clearDemo">
+        <text class="mi-t">清空示例数据</text>
+        <text class="mi-s">把首次内置的 {{demoCount}} 件示例删掉</text>
+        <image class="iph iph-13" src="/assets/icons/chev_c4b6a3.png" mode="aspectFit"></image>
+      </view>
+    </view>
+
+    <view class="foot">
+      <text>带货小助手 v1.5</text>
+      <text>扫条码自动取名称与图片，商品数据只存本机</text>
+    </view>
+
+    <view style="height:40rpx"></view>
+  </scroll-view>
+
+  <!-- 导入预览：先看清楚几条新增、几条重复，再决定落不落库 -->
+  <view class="impmask" wx:if="{{imp.show}}" bindtap="impClose"></view>
+  <view class="impsheet" wx:if="{{imp.show}}">
+    <text class="imp-ti">{{imp.kind === 'json' ? '导入备份文件' : '导入 CSV'}}</text>
+    <text class="imp-fn">{{imp.name}}</text>
+
+    <view class="imp3">
+      <view class="impc">
+        <text class="n">{{imp.added}}</text>
+        <text class="l">新增</text>
+      </view>
+      <view class="impc">
+        <text class="n">{{imp.kept}}</text>
+        <text class="l">已有</text>
+      </view>
+      <view class="impc">
+        <text class="n {{imp.failed ? 'bad' : ''}}">{{imp.failed}}</text>
+        <text class="l">跳过</text>
+      </view>
+    </view>
+
+    <view class="imp-row" wx:if="{{imp.kind !== 'json'}}">
+      <text class="imp-k">撞到同一条码</text>
+      <view class="segs">
+        <view class="seg {{imp.mode === 'skip' ? 'on' : ''}}" data-m="skip" bindtap="impMode">只补缺</view>
+        <view class="seg {{imp.mode === 'update' ? 'on' : ''}}" data-m="update" bindtap="impMode">覆盖</view>
+      </view>
+    </view>
+
+    <text class="imp-note">{{imp.note}}</text>
+    <text class="imp-err" wx:for="{{imp.errors}}" wx:key="*this">{{item}}</text>
+
+    <view class="imp-btns">
+      <view class="btn btn-o imp-b1" bindtap="impClose">取消</view>
+      <view class="btn btn-p imp-b2" bindtap="impGo">开始导入</view>
+    </view>
+  </view>
+
+</view>

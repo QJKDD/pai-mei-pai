@@ -1,0 +1,84 @@
+<view class="screen">
+
+  <view class="lib-head" style="padding-top:{{padTop}}px">
+    <view class="left">
+      <text class="t">商品库</text>
+      <text class="sub">共 {{counts.all}} 件样品 · {{counts.shot}} 件已拍</text>
+    </view>
+    <view class="head-btns">
+      <view class="iconbtn" bindtap="focusSearch">
+        <image class="iph iph-16" src="/assets/icons/search_c4b6a3.png" mode="aspectFit"></image>
+      </view>
+      <button class="btn-scan" bindtap="goScan">
+        <image class="iph iph-15" src="/assets/icons/scan_ffffff.png" mode="aspectFit"></image>
+        <text>扫码</text>
+      </button>
+    </view>
+  </view>
+
+  <view class="searchbar">
+    <image class="iph iph-16" src="/assets/icons/search_c4b6a3.png" mode="aspectFit"></image>
+    <input
+      class="sb-input"
+      value="{{keyword}}"
+      focus="{{searchFocus}}"
+      placeholder="搜商品名 / 条形码"
+      placeholder-class="inp-ph"
+      confirm-type="search"
+      bindinput="onSearch"
+      bindblur="onSearchBlur" />
+    <view class="sb-x" wx:if="{{keyword}}" bindtap="clearSearch">
+      <image class="iph iph-12" src="/assets/icons/x_a2978c.png" mode="aspectFit"></image>
+    </view>
+  </view>
+
+  <view class="segpill">
+    <view class="sg {{status === 'all' ? 'on' : ''}}" data-status="all" bindtap="pickStatus">
+      <text>全部</text><text class="em">{{counts.all}}</text>
+    </view>
+    <view class="sg {{status === 'unshot' ? 'on' : ''}}" data-status="unshot" bindtap="pickStatus">
+      <text>待拍摄</text><text class="em">{{counts.unshot}}</text>
+    </view>
+    <view class="sg {{status === 'shot' ? 'on' : ''}}" data-status="shot" bindtap="pickStatus">
+      <text>已拍摄</text><text class="em">{{counts.shot}}</text>
+    </view>
+  </view>
+
+  <scroll-view class="catrow" scroll-x="true" enable-flex="true">
+    <view class="chip {{cat === 'all' ? 'on' : ''}}" data-cat="all" bindtap="pickCat">全部</view>
+    <view
+      class="chip {{cat === item.cat ? 'on' : ''}}"
+      wx:for="{{catList}}"
+      wx:key="cat"
+      data-cat="{{item.cat}}"
+      bindtap="pickCat">{{item.cat}}</view>
+  </scroll-view>
+
+  <scroll-view class="scroll lib-scroll" scroll-y>
+    <view class="lib-list">
+      <view class="row" wx:for="{{list}}" wx:key="id" data-id="{{item.id}}" bindtap="goDetail">
+        <view class="th big" style="background:{{item.thumbBg}}">
+          <image wx:if="{{item.hasPhoto}}" class="photo" src="{{item.image_url}}" mode="aspectFill"></image>
+          <image wx:else class="glyph" src="{{item.glyph}}" mode="aspectFit"></image>
+        </view>
+        <view class="row-m">
+          <text class="nm">{{item.nameText}}</text>
+          <text class="sub">{{item.subText}}</text>
+          <text class="sub mcht" wx:if="{{item.merchant}}">{{item.merchant}}</text>
+        </view>
+        <text
+          class="p {{item.badge}}"
+          data-id="{{item.id}}"
+          catchtap="toggleStatus">{{item.statusText}}</text>
+      </view>
+
+      <view class="empty" wx:if="{{list.length === 0}}">
+        <text class="e1">{{keyword ? '没搜到这件' : (status === 'unshot' ? '待拍清单是空的' : '这里还没有商品')}}</text>
+        <text class="e2">{{keyword ? '换个关键词，或者直接扫码收样' : '点右上角「扫码」，收样只要扫一下'}}</text>
+      </view>
+
+      <view style="height:40rpx"></view>
+    </view>
+  </scroll-view>
+
+</view>

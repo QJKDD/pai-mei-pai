@@ -1,0 +1,86 @@
+<view class="screen">
+
+  <view class="subnav" style="padding-top:{{padTop}}px">
+    <view class="iconbtn" bindtap="goBack">
+      <image class="iph iph-17" src="/assets/icons/back_3b3230.png" mode="aspectFit"></image>
+    </view>
+    <text class="t">编辑商品</text>
+  </view>
+
+  <scroll-view class="scroll" scroll-y>
+    <view class="form">
+
+      <view class="photo-box" bindtap="changePhoto">
+        <view class="th big" style="background:{{thumbBg}}">
+          <image wx:if="{{form.image_url}}" class="photo" src="{{form.image_url}}" mode="aspectFill"></image>
+          <image wx:else class="glyph" src="{{glyph}}" mode="aspectFit"></image>
+        </view>
+        <view class="photo-tx">
+          <text class="pt1">{{form.image_url ? '更换商品图' : '补拍商品图'}}</text>
+          <text class="pt2">商家没给图就拍包装，方便以后一眼认出</text>
+        </view>
+        <image class="iph iph-13" src="/assets/icons/chev_c4b6a3.png" mode="aspectFit"></image>
+      </view>
+
+      <view class="field">
+        <text class="lb">商品名称</text>
+        <input class="inp" value="{{form.name}}" data-f="name" bindinput="onInput"
+          placeholder="例如 氨基酸净澈洗发水 500ml" placeholder-class="inp-ph" maxlength="40" />
+      </view>
+
+      <view class="two">
+        <view class="field half">
+          <text class="lb">品牌</text>
+          <input class="inp" value="{{form.brand}}" data-f="brand" bindinput="onInput"
+            placeholder="选填" placeholder-class="inp-ph" maxlength="20" />
+        </view>
+        <view class="field half">
+          <text class="lb">规格</text>
+          <input class="inp" value="{{form.spec}}" data-f="spec" bindinput="onInput"
+            placeholder="如 500ml" placeholder-class="inp-ph" maxlength="20" />
+        </view>
+      </view>
+
+      <view class="field">
+        <text class="lb">寄样商家</text>
+        <input class="inp" value="{{form.merchant}}" data-f="merchant" bindinput="onInput"
+          placeholder="选填，导出对账用" placeholder-class="inp-ph" maxlength="30" />
+      </view>
+
+      <view class="field">
+        <text class="lb">商品品类</text>
+        <view class="cat-pick" bindtap="goCategory">
+          <text class="cp-l1">{{form.cat_l1 || '未选择'}}</text>
+          <image class="iph iph-13" src="/assets/icons/chev_c4b6a3.png" mode="aspectFit"></image>
+        </view>
+        <view class="chips l2" wx:if="{{l2List.length > 0}}">
+          <view class="chip {{form.cat_l2 === item ? 'on' : ''}}" wx:for="{{l2List}}" wx:key="*this"
+            data-cat="{{item}}" bindtap="pickL2">{{item}}</view>
+        </view>
+      </view>
+
+      <view class="field">
+        <text class="lb">备注</text>
+        <textarea class="area" value="{{form.note}}" data-f="note" bindinput="onInput"
+          placeholder="比如「样品有破损」「商家要求口播 3 句话」" placeholder-class="inp-ph"
+          maxlength="200" auto-height="{{false}}" />
+      </view>
+
+      <view class="readonly-row">
+        <text class="k">条码</text>
+        <text class="v">{{form.barcode || '无'}}</text>
+      </view>
+      <view class="readonly-row">
+        <text class="k">收样时间</text>
+        <text class="v">{{scanText}}（不可改）</text>
+      </view>
+
+      <view style="height:40rpx"></view>
+    </view>
+  </scroll-view>
+
+  <view class="bar">
+    <button class="btn btn-p" bindtap="save">保存</button>
+  </view>
+
+</view>
